@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food diary update</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Food diary update">
+<meta property="og:description" content="New entries are ready to view!">
+<meta property="og:url" content="https://ezbeebawden.github.io/tangled-diary.html">
+<meta property="og:image" content="https://ezbeebawden.github.io/tangled-diary.png">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="420">
+<meta property="og:image:type" content="image/png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#edf5ef;color:#25493f;font:system-ui; font-family:system-ui,sans-serif}
+main{max-width:480px;width:calc(100% - 32px);text-align:center}
+img{width:100%;border-radius:16px}
+a{display:inline-block;background:#176457;color:white;padding:15px 28px;border-radius:12px;text-decoration:none;font-weight:600;margin:16px 0}
+p{line-height:1.5}
+</style>
+</head>
+<body><main>
+<img src="/tangled-diary.png" alt="Food diary update">
+<a id="open" href="/tangled/open/?diary=latest">Open Tangled</a>
+<p>If Tangled did not open automatically, use the button above, or open the app as usual after downloading the WhatsApp document.</p>
+</main>
+<script>
+const value = new URLSearchParams(location.search).get("diary");
+if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+  document.getElementById("open").href = "/tangled/open/?diary=" + encodeURIComponent(value);
+}
+</script></body>
+</html>
